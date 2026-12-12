@@ -1,26 +1,24 @@
 # Task Manager v Pythonu
 
-Jednoduchý konzolový správce pro tvorbu, zobrazení a mazání jednotlivých úkolů doplněný o testovací případy v samostatném dokumentu.
-
+Jednoduchý konzolový správce úkolů umožňující přidávání, zobrazování a mazání jednotlivých úkolů. Součástí projektu je také dokumentace 17 testovacích případů a doplňkový skript pro jejich automatizované ověření.
 
 
 ## Technologie
 
-- Visual Studio Code 1.146.0
+- Visual Studio Code 1.150.0
 - Python 3.14.3
-
 
 
 ## Struktura projektu
 
 - Task_Manager_Project
-    - .task_source
+    - tests
         - verify.py
     - .gitignore
+    - LICENSE
     - README.md
     - task_manager.py
     - test_cases.md
-
 
 
 ## Soubory
@@ -47,21 +45,46 @@ Zdrojový soubor se správcem úkolů. Na začátku souboru je v komentářích 
 
 4. V nabídce hlavního menu vyberte `1` pro přidání úkolu, `2` pro zobrazení úkolů, `3` pro odstranění úkolu nebo `4` pro ukončení programu. Každý vstup potvrďte stisknutím klávesy Enter. Pro přidání úkolu zadejte jeho název a popis; při odstranění úkolu zadejte číslo ze zobrazeného seznamu úkolů.
 
-Úkoly se při běhu programu ukládají do `ukoly = []` jako slovníky obsahující název a popis. Po ukončení programu se zadané hodnoty neuchovávají.
+Při spuštění programu je vytvořen prázdný seznam úkolů, který je jednotlivým funkcím předáván jako parametr. Úkoly se do seznamu ukládají jako slovníky obsahující název a popis. Po ukončení programu se zadané hodnoty neuchovávají.
 
 
 #### Očekávaný výsledek
 
-Po spuštění programu se zobrazí nabídka hlavního menu obsahující 4 volby výběru a oznámení `Vyberte možnost (1-4):`. Neplatná volba zobrazí upozornění a nabídku zopakuje.
+Po spuštění programu se zobrazí hlavní menu obsahující čtyři možnosti a výzvu `Vyberte možnost (1-4):`. Při zadání neplatné volby program zobrazí upozornění a znovu vypíše hlavní menu.
 
-Po zadání volby `1` program vyzve k vepsání názvu úkolu a po potvrzení klávesou Enter vyzve k zadání popisu úkolu. Prázdný název nebo popis vyvolá nové zadání obou údajů. Pouhé mezery se také považují za prázdný vstup.
+**Volba 1 - Přidat nový úkol**
 
-V případě, že seznam úkolů již obsahuje nějaké položky, volba `2` je zobrazí vypsáním do terminálu. Pokud je seznam prázdný, program vypíše upozornění `Seznam úkolů je prázdný.`
+Program vyzve uživatele k zadání názvu úkolu a následně jeho popisu. Oba údaje jsou kontrolovány samostatně ihned po zadání.
 
-Po uvedení volby `3` konzole v případě neprázdného seznamu vypíše všechny jeho očíslované položky a zobrazí výzvu `Zadejte číslo úkolu, který chcete odstranit:`. Při zadání čísla, které odpovídá některému z vypsaných úkolů, se položka vymaže a program vypíše oznámení o smazání vybraného úkolu. Při zadání celého čísla mimo rozsah seznamu program oznámí `Úkol s tímto číslem neexistuje.` Při nečíselném nebo prázdném vstupu, případně desetinném čísle, vypíše `Neplatný vstup. Zadejte celé číslo úkolu.` Jestliže v seznamu po zvolení této možnosti nejsou žádné položky, program vypíše `Seznam úkolů je prázdný.` Po odstranění se pořadová čísla při dalším výpisu přepočítají od 1.
+Při zadání prázdného názvu program vypíše upozornění `Název nesmí být prázdný. Zadejte jej znovu.` a opakuje výzvu k zadání názvu.
 
-Volba `4` způsobí ukončení programu s vypsáním oznámení `Konec programu.`. Úkoly jsou uložené pouze v paměti během běhu programu. Při dalším spuštění je seznam opět prázdný.
+Při zadání prázdného popisu program vypíše upozornění `Popis nesmí být prázdný. Zadejte jej znovu.` a opakuje pouze výzvu k zadání popisu. Již zadaný název zůstává zachován.
 
+Vstup obsahující pouze mezery je rovněž považován za prázdný. Po zadání obou platných údajů je úkol přidán do seznamu a program zobrazí potvrzení o jeho přidání.
+
+**Volba 2 - Zobrazit všechny úkoly**
+
+Program vypíše všechny uložené úkoly v pořadí, v jakém byly přidány. Každý úkol je označen pořadovým číslem (počínaje číslem 1) a obsahuje název a popis.
+
+Pokud je seznam prázdný, program vypíše upozornění `Seznam úkolů je prázdný.`
+
+**Volba 3 - Odstranit úkol**
+
+Program v případě neprázdného seznamu vypíše všechny očíslované úkoly a zobrazí výzvu `Zadejte číslo úkolu, který chcete odstranit:`
+
+- Při zadání platného čísla je odpovídající úkol odstraněn a program zobrazí potvrzení o jeho odstranění.
+- Při zadání celého čísla mimo rozsah seznamu program vypíše upozornění `Úkol s tímto číslem neexistuje.`
+- Při zadání nečíselného nebo prázdného vstupu, případně desetinného čísla, program vypíše upozornění `Neplatný vstup. Zadejte celé číslo úkolu.`
+
+Po každém neplatném vstupu program opakuje výzvu k zadání čísla úkolu bez návratu do hlavního menu. K odstranění úkolu dojde až po zadání platného čísla.
+
+Pokud je seznam prázdný, program vypíše upozornění `Seznam úkolů je prázdný.` a vrátí uživatele do hlavního menu bez požadavku na zadání čísla úkolu.
+
+Po odstranění úkolu jsou zbývající položky při dalším výpisu automaticky přečíslovány od 1.
+
+**Volba 4 - Konec programu**
+
+Program vypíše oznámení `Konec programu.` a ukončí se. Úkoly jsou uloženy v paměti pouze při běhu programu. Při dalším spuštění je seznam opět prázdný.
 
 
 ### test_cases.md
@@ -76,20 +99,44 @@ Testovací případy pokrývají pozitivní, negativní i hraniční scénáře 
 - Otevřete [test_cases.md](test_cases.md) a seznamte se s prostředím, způsobem provedení a přehledem pokrytí jednotlivých funkcí.
 - Projděte testovací případy včetně vstupních podmínek, kroků, očekávaných a skutečných výsledků.
 - Pro zopakování testu spusťte [task_manager.py](task_manager.py), připravte uvedené úkoly a postupujte podle kroků vybraného TC. Každý případ začínejte novým spuštěním programu.
-- Porovnejte chování programu s očekávaným výsledkem. Pole skutečného výsledku a stavu zachycují manuální testování ze dne 18. 11. 2026.
+- Porovnejte chování programu s očekávaným výsledkem. Skutečné výsledky a stavy jednotlivých testovacích případů zachycují původní manuální testování ze dne 18. 11. 2026 a následné opakované manuální testování aktualizovaných případů TC10, TC11, TC16 a TC17 ze dne 12. 12. 2026.
 
 #### Očekávané výsledky
 
-Všech 17 testovacích případů obsahuje popis, vstupní podmínky, postup, očekávaný a skutečný výsledek, stav a poznámky. Podle zaznamenaného manuálního ověření mají všechny případy stav `Pass`. Testy ověřují správu úkolů, návraty do hlavního menu, ošetření neplatných vstupů a hraniční situace, například prázdný seznam.
+Všech 17 testovacích případů obsahuje popis, vstupní podmínky, postup, očekávaný a skutečný výsledek, stav a poznámky. Podle zaznamenaného manuálního ověření mají všechny případy stav `Pass`. 
 
-### .task_source/verify.py
+Testy ověřují správu úkolů, návraty do hlavního menu, ošetření neplatných vstupů, opakované zadávání chybně vyplněných údajů a hraniční situace, například prázdný seznam nebo hodnoty mimo povolený rozsah.
 
-Skript automatizovaně ověřuje stejných 17 testovacích případů TC01–TC17, které jsou popsány v `test_cases.md`. Kontroluje výstupy programu, výsledný seznam úkolů a návraty do menu. Skript nemění dokumentaci ani zapsané manuální výsledky.
+### tests/verify.py
 
-Ze složky projektu jej lze spustit příkazem:
+Doplňkový skript pro automatizované ověření všech 17 testovacích případů (TC01-TC17) popsaných v dokumentu [test_cases.md](test_cases.md).
+
+Každý test pracuje s vlastní kopií výchozího seznamu úkolů. Skript simuluje uživatelské vstupy a kontroluje:
+
+- Správnost a pořadí výstupů programu.
+- Zobrazení očekávaných výzev k zadání údajů.
+- Správnost chybových hlášek.
+- Opakování výzev při neplatných vstupech.
+- Návraty do hlavního menu.
+- Konečný stav seznamu úkolů.
+- Řádné ukončení programu.
+
+Skript využívá pouze standardní knihovnu Pythonu a nevyžaduje instalaci dalších balíčků. Nemění testovací dokumentaci ani zaznamenané výsledky manuálního testování.
+
+#### Spuštění
+
+Z hlavní složky projektu spusťte v terminálu následující příkaz:
 
 ```powershell
-python .task_source/verify.py
+python tests/verify.py
 ```
 
-Při úspěšném ověření vypíše `17/17 automatizovaných kontrol: Pass.` Při nesouladu skončí chybou s popisem neúspěšné kontroly. Používá pouze standardní knihovnu Pythonu.
+#### Očekávaný výsledek
+
+Po provedení každého testovacího případu skript vypíše jeho označení a výsledek kontroly. Při zjištění nesouladu zobrazí také popis chyby a pokračuje v provádění zbývajících testů.
+
+Při úspěšném ověření všech testovacích případů se na konci zobrazí následující souhrn:
+
+```text
+17/17 automatizovaných kontrol: Pass.
+```

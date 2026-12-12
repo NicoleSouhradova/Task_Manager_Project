@@ -7,19 +7,20 @@ Tento dokument obsahuje 17 testovacích případů (TC), které ověřují hotov
 - Pro spuštění programu `task_manager.py` je zapotřebí mít nainstalovaný Python 3.
 - Každý TC je nezávislý. Před každým testem spusťte program znovu a připravte uvedené výchozí úkoly pomocí volby 1, ve stanoveném pořadí.
 - Po proběhnutí každého testu program ukončete.
-- Ukázkové úkoly jsou v komentářích na začátku dokumentu `task_manager.py`, automaticky se nenačítají při spuštění programu.
+- Ukázkové úkoly jsou uvedeny v komentářích na začátku souboru `task_manager.py`, při každém spuštění programu je seznam úkolů prázdný.
 - Každý níže uvedený vstup potvrďte Enterem. `""` znamená pouze Enter; `"   "` znamená tři mezery a Enter. Uvozovky nezadávejte.
 
-- Skutečné výsledky a stavy níže pocházejí z manuálního testování konzolové logiky dne 18. 11. 2026. Ověřeny byly ručně zadávané vstupy, návraty do menu, výstupy a výsledný stav seznamu.
+- Původní manuální testování všech 17 testovacích případů proběhlo dne 18.11.2026. Ověřeny byly ručně zadávané vstupy, návraty do hlavního menu, výstupy a výsledný stav seznamu úkolů.
+- Po úpravě validace vstupu ve funkcích `pridat_ukol(ukoly)` a `odstranit_ukol(ukoly)` byly dne 12.12.2026 aktualizovány a opětovně manuálně provedeny testovací případy TC10, TC11, TC16 a TC17. Všechny čtyři testovací případy byly úspěšně dokončeny se stavem Pass.
 
 ## Přehled pokrytí
 
 | Funkce | TC | Pokrytí |
 | --- | --- | --- |
 | `hlavni_menu` | TC01–TC07 | Všechny čtyři volby, návraty, chybný text, prázdný vstup a hranice rozsahu |
-| `pridat_ukol` | TC08–TC11 | První i další úkol, prázdný název nebo popis a oprava vstupu |
+| `pridat_ukol` | TC08–TC11 | První i další úkol, prázdný název nebo popis a opakování pouze chybně zadaného údaje |
 | `zobrazit_ukoly` | TC12–TC13 | Více úkolů a prázdný seznam; jediný úkol také v TC02 |
-| `odstranit_ukol` | TC14–TC17 | Prostřední úkol, prázdný seznam, neplatná čísla a text; jediný úkol také v TC03 |
+| `odstranit_ukol` | TC14–TC17 | Prostřední úkol, prázdný seznam, neplatné vstupy a opakované zadání čísla úkolu, odstranění jediného úkolu také v TC03 |
 
 ## Funkce `hlavni_menu`
 
@@ -36,7 +37,7 @@ Ověřit, že volba 1 spustí přidání a vrátí uživatele do hlavního menu.
 **Vstupní podmínky:**
 
 - Program zobrazuje hlavní menu. 
-- Program obsahuje prázdný seznam `ukoly = []`
+- Seznam úkolů je prázdný.
 
 **Kroky testu:**
 
@@ -64,7 +65,7 @@ Pass
 
 **Poznámky:**
 
-Kontroluje propojení hlavního menu a funkce pridat_ukol().
+Kontroluje propojení hlavního menu a funkce `pridat_ukol(ukoly)`.
 
 ### TC02: Volba "2" - zobrazení úkolů
 
@@ -107,7 +108,7 @@ Pass
 
 **Poznámky:**
 
-Kontroluje propojení hlavního menu a funkce zobrazit_ukoly().
+Kontroluje propojení hlavního menu a funkce `zobrazit_ukoly(ukoly)`.
 
 ### TC03: Volba "3" - odstranění úkolu
 
@@ -143,7 +144,7 @@ Výstup obsahuje oznámení v tomto pořadí:
 2. `Úkol 'Nakoupit potraviny' byl odstraněn.`
 
 Pod oznámením o vymazání úkolu se znovu zobrazí hlavní menu.
-Konečným stavem před ukončením programu je prázdný seznam `ukoly = []`
+Konečným stavem před ukončením programu je prázdný seznam úkolů.
 Po závěrečné volbě 4 se vypíše `Konec programu.` a program je ukončen.
 
 **Skutečný výsledek:**
@@ -156,7 +157,7 @@ Pass
 
 **Poznámky:**
 
-Kontroluje propojení hlavního menu a funkce odstranit_ukol().
+Kontroluje propojení hlavního menu a funkce `odstranit_ukol(ukoly)`.
 
 ### TC04: Nečíselná volba v hlavním menu
 
@@ -171,7 +172,7 @@ Ověřit upozornění na neplatnou volbu a návrat do hlavního menu.
 **Vstupní podmínky:**
 
 - Program zobrazuje hlavní menu.
-- Program obsahuje prázdný seznam `ukoly = []`
+- Seznam úkolů je prázdný.
 
 **Kroky testu:**
 
@@ -185,7 +186,7 @@ Ověřit upozornění na neplatnou volbu a návrat do hlavního menu.
 
 Výstup obsahuje upozornění: `Neplatná volba. Zadejte číslo od 1 do 4.` 
 Pod upozorněním na neplatnou volbu se znovu zobrazí hlavní menu.
-Konečným stavem před ukončením programu je prázdný seznam `ukoly = []`
+Konečným stavem před ukončením programu je prázdný seznam úkolů.
 Po závěrečné volbě 4 se vypíše `Konec programu.` a program je ukončen.
 
 **Skutečný výsledek:**
@@ -213,7 +214,7 @@ Ověřit odmítnutí hraničních hodnot 0 a 5.
 **Vstupní podmínky:**
 
 - Program zobrazuje hlavní menu.
-- Program obsahuje prázdný seznam `ukoly = []`
+- Seznam úkolů je prázdný.
 
 **Kroky testu:**
 
@@ -231,7 +232,7 @@ Výstup obsahuje upozornění v tomto pořadí:
 1. `Neplatná volba. Zadejte číslo od 1 do 4.`
 2. `Neplatná volba. Zadejte číslo od 1 do 4.`
 
-Konečným stavem před ukončením programu je prázdný seznam `ukoly = []`
+Konečným stavem před ukončením programu je prázdný seznam úkolů.
 Po závěrečné volbě 4 se vypíše `Konec programu.` a program je ukončen.
 
 **Skutečný výsledek:**
@@ -259,7 +260,7 @@ Ověřit prázdný vstup a vstup obsahující pouze mezery.
 **Vstupní podmínky:**
 
 - Program zobrazuje hlavní menu.
-- Program obsahuje prázdný seznam `ukoly = []`
+- Seznam úkolů je prázdný.
 
 **Kroky testu:**
 
@@ -277,7 +278,7 @@ Výstup obsahuje upozornění v tomto pořadí:
 1. `Neplatná volba. Zadejte číslo od 1 do 4.`
 2. `Neplatná volba. Zadejte číslo od 1 do 4.`
 
-Konečným stavem před ukončením programu je prázdný seznam `ukoly = []`
+Konečným stavem před ukončením programu je prázdný seznam úkolů.
 Po závěrečné volbě 4 se vypíše `Konec programu.` a program je ukončen.
 
 **Skutečný výsledek:**
@@ -344,7 +345,7 @@ Ověřit vytvoření prvního záznamu v prázdném seznamu.
 **Vstupní podmínky:**
 
 - Program zobrazuje hlavní menu.
-- Program obsahuje prázdný seznam `ukoly = []`
+- Seznam úkolů je prázdný.
 
 **Kroky testu:**
 
@@ -438,12 +439,12 @@ Negativní
 
 **Popis:**
 
-Ověřit odmítnutí prázdného názvu a opakování názvu i popisu.
+Ověřit odmítnutí prázdného názvu a opakování zadání názvu před přechodem k zadání popisu.
 
 **Vstupní podmínky:**
 
 - Program zobrazuje hlavní menu.
-- Program obsahuje prázdný seznam `ukoly = []`
+- Seznam úkolů je prázdný.
 
 **Kroky testu:**
 
@@ -451,22 +452,21 @@ Ověřit odmítnutí prázdného názvu a opakování názvu i popisu.
 2. Ověřte obsah hlavního menu s volbami 1. Přidat nový úkol, 2. Zobrazit všechny úkoly, 3. Odstranit úkol a 4. Konec programu.
 3. Zadejte `"1"` a potvrďte **Enterem**.
 4. Nezadávejte žádný text a stiskněte pouze **Enter** (`""`).
-5. Zadejte `"Tento popis neukládat."` a potvrďte **Enterem**.
-6. Zadejte `"Nakoupit potraviny"` a potvrďte **Enterem**.
-7. Zadejte `"Koupit pečivo, mléko a zeleninu."` a potvrďte **Enterem**.
-8. Zadejte `"2"` a potvrďte **Enterem**.
-9. Zadejte `"4"` a potvrďte **Enterem**.
-10. Porovnejte výstupy a výsledný stav s očekáváním níže.
+5. Zadejte `"Nakoupit potraviny"` a potvrďte **Enterem**.
+6. Zadejte `"Koupit pečivo, mléko a zeleninu."` a potvrďte **Enterem**.
+7. Zadejte `"2"` a potvrďte **Enterem**.
+8. Zadejte `"4"` a potvrďte **Enterem**.
+9. Porovnejte výstupy a výsledný stav s očekáváním níže.
 
 **Očekávaný výsledek:**
 
 Výstup obsahuje upozornění/oznámení v tomto pořadí:
 
-1. `Název ani popis nesmí být prázdný. Zadejte oba údaje znovu.`
+1. `Název nesmí být prázdný. Zadejte jej znovu.`
 2. `Úkol 'Nakoupit potraviny' byl přidán.`
 3. `1. Nakoupit potraviny - Koupit pečivo, mléko a zeleninu.`
 
-Při zadání prázdného názvu a krátkého popisu se po výpisu upozornění nezobrazuje opět hlavní menu, ale výzvy `Zadejte název úkolu:` a následně `Zadejte popis úkolu:` pro opravu vstupu.
+Po zadání prázdného názvu se ihned zobrazí upozornění a opětovná výzva `Zadejte název úkolu:`. Výzva `Zadejte popis úkolu:` se zobrazí až po zadání platného názvu.
 Konečným stavem před ukončením programu je záznam `1. Nakoupit potraviny - Koupit pečivo, mléko a zeleninu.` v seznamu úkolů.
 Po závěrečné volbě 4 se vypíše `Konec programu.` a program je ukončen.
 
@@ -480,7 +480,7 @@ Pass
 
 **Poznámky:**
 
-Neplatný pokus nesmí vytvořit částečný úkol.
+Neplatný pokus nesmí vytvořit částečný úkol. Zadání popisu je umožněno až po zadání platného názvu.
 
 ### TC11: Prázdný popis a nové zadání
 
@@ -490,35 +490,34 @@ Negativní
 
 **Popis:**
 
-Ověřit odmítnutí prázdného popisu a opakování názvu i popisu.
+Ověřit odmítnutí prázdného popisu úkolu a opakování zadání popisu při zachování již zadaného názvu.
 
 **Vstupní podmínky:**
 
 - Program zobrazuje hlavní menu.
-- Program obsahuje prázdný seznam `ukoly = []`
+- Seznam úkolů je prázdný.
 
 **Kroky testu:**
 
 1. Spusťte `task_manager.py` a připravte výchozí stav uvedený výše.
 2. Ověřte obsah hlavního menu s volbami 1. Přidat nový úkol, 2. Zobrazit všechny úkoly, 3. Odstranit úkol a 4. Konec programu.
 3. Zadejte `"1"` a potvrďte **Enterem**.
-4. Zadejte `"Tento název neukládat."` a potvrďte **Enterem**.
+4. Zadejte `"Nakoupit potraviny"` a potvrďte **Enterem**.
 5. Nezadávejte žádný text a stiskněte pouze **Enter** (`""`).
-6. Zadejte `"Nakoupit potraviny"` a potvrďte **Enterem**.
-7. Zadejte `"Koupit pečivo, mléko a zeleninu."` a potvrďte **Enterem**.
-8. Zadejte `"2"` a potvrďte **Enterem**.
-9. Zadejte `"4"` a potvrďte **Enterem**.
-10. Porovnejte výstupy a výsledný stav s očekáváním níže.
+6. Zadejte `"Koupit pečivo, mléko a zeleninu."` a potvrďte **Enterem**.
+7. Zadejte `"2"` a potvrďte **Enterem**.
+8. Zadejte `"4"` a potvrďte **Enterem**.
+9. Porovnejte výstupy a výsledný stav s očekáváním níže.
 
 **Očekávaný výsledek:**
 
 Výstup obsahuje upozornění/oznámení v tomto pořadí:
 
-1. `Název ani popis nesmí být prázdný. Zadejte oba údaje znovu.`
+1. `Popis nesmí být prázdný. Zadejte jej znovu.`
 2. `Úkol 'Nakoupit potraviny' byl přidán.`
 3. `1. Nakoupit potraviny - Koupit pečivo, mléko a zeleninu.`
 
-Při zadání krátkého názvu a prázdného popisu se po výpisu upozornění nezobrazuje opět hlavní menu, ale výzvy `Zadejte název úkolu:` a následně `Zadejte popis úkolu:` pro opravu vstupu.
+Při zadání prázdného popisu se ihned zobrazí upozornění a opětovná výzva `Zadejte popis úkolu:`. Již zadaný název úkolu zůstává zachován a jeho opětovné zadání není vyžadováno. Program se během opravy vstupu nevrací do hlavního menu.
 Konečným stavem před ukončením programu je záznam `1. Nakoupit potraviny - Koupit pečivo, mléko a zeleninu.` v seznamu úkolů.
 Po závěrečné volbě 4 se vypíše `Konec programu.` a program je ukončen.
 
@@ -532,7 +531,7 @@ Pass
 
 **Poznámky:**
 
-Neplatný pokus nesmí vytvořit částečný úkol.
+Neplatný pokus nesmí vytvořit částečný úkol. Správně zadaný název musí zůstat zachován i po zadání prázdného popisu.
 
 ## Funkce `zobrazit_ukoly`
 
@@ -571,12 +570,12 @@ Výstup obsahuje seznam úkolů v následujícím pořadí:
 2. `2. Uklidit - Utřít prach, vyluxovat a vytřít.`
 3. `3. Vyprat prádlo - Prát zvlášť černé, barevné a jemné prádlo.`
 
-Konečný stav před ukončením programu odpovídá výstupu z prvního bodu.
+Konečný stav před ukončením programu zahrnuje všechny tři úkoly v původním pořadí a se správným číslováním od 1 do 3.
 Po závěrečné volbě 4 se vypíše `Konec programu.` a program je ukončen.
 
 **Skutečný výsledek:**
 
-Shodný s očekávaným výsledkem.
+Shoduje se s očekávaným výsledkem.
 
 **Stav:**
 
@@ -594,12 +593,12 @@ Hraniční
 
 **Popis:**
 
-Ověřit srozumitelné oznámení o prázdném seznamu místo chyby při absenci úkolů při zobrazování výpisu úkolů.
+Ověřit, že při pokusu o zobrazení prázdného seznamu program vypíše odpovídající upozornění a vrátí uživatele do hlavního menu.
 
 **Vstupní podmínky:**
 
 - Program zobrazuje hlavní menu.
-- Program obsahuje prázdný seznam `ukoly = []`
+- Seznam úkolů je prázdný.
 
 **Kroky testu:**
 
@@ -612,7 +611,8 @@ Ověřit srozumitelné oznámení o prázdném seznamu místo chyby při absenci
 **Očekávaný výsledek:**
 
 Výstup obsahuje upozornění: `Seznam úkolů je prázdný.`
-Konečným stavem před ukončením programu je prázdný seznam `ukoly = []`
+Pod upozorněním se znovu zobrazí hlavní menu.
+Konečným stavem před ukončením programu je prázdný seznam úkolů.
 Po závěrečné volbě 4 se vypíše `Konec programu.` a program je ukončen.
 
 **Skutečný výsledek:**
@@ -697,7 +697,7 @@ Ověřit, že bez úkolů nelze zadávat číslo k odstranění.
 **Vstupní podmínky:**
 
 - Program zobrazuje hlavní menu.
-- Program obsahuje prázdný seznam `ukoly = []`
+- Seznam úkolů je prázdný.
 
 **Kroky testu:**
 
@@ -710,7 +710,7 @@ Ověřit, že bez úkolů nelze zadávat číslo k odstranění.
 **Očekávaný výsledek:**
 
 Výstup obsahuje upozornění: `Seznam úkolů je prázdný.`
-Konečným stavem před ukončením programu je prázdný seznam `ukoly = []`
+Konečným stavem před ukončením programu je prázdný seznam úkolů.
 Po závěrečné volbě 4 se vypíše `Konec programu.` a program je ukončen.
 
 **Skutečný výsledek:**
@@ -733,7 +733,7 @@ Negativní / hraniční
 
 **Popis:**
 
-Ověřit odmítnutí čísel -1, 0 a 3 pro dva uložené úkoly při odstraňování úkolů.
+Ověřit odmítnutí čísel -1, 0 a 3 při dvou uložených úkolech, opakování výzvy k zadání čísla úkolu a následné odstranění správně zvoleného úkolu.
 
 **Vstupní podmínky:**
 
@@ -749,25 +749,29 @@ Ověřit odmítnutí čísel -1, 0 a 3 pro dva uložené úkoly při odstraňov�
 2. Ověřte obsah hlavního menu s volbami 1. Přidat nový úkol, 2. Zobrazit všechny úkoly, 3. Odstranit úkol a 4. Konec programu.
 3. Zadejte `"3"` a potvrďte **Enterem**.
 4. Zadejte `"-1"` a potvrďte **Enterem**.
-5. Zadejte `"3"` a potvrďte **Enterem**.
-6. Zadejte `"0"` a potvrďte **Enterem**.
-7. Zadejte `"3"` a potvrďte **Enterem**.
-8. Zadejte `"3"` a potvrďte **Enterem**.
-9. Zadejte `"2"` a potvrďte **Enterem**.
-10. Zadejte `"4"` a potvrďte **Enterem**.
-11. Porovnejte výstupy a výsledný stav s očekáváním níže.
+5. Zadejte `"0"` a potvrďte **Enterem**.
+6. Zadejte `"3"` a potvrďte **Enterem**.
+7. Zadejte `"2"` a potvrďte **Enterem**.
+8. Zadejte `"2"` a potvrďte **Enterem**.
+9. Zadejte `"4"` a potvrďte **Enterem**.
+10. Porovnejte výstupy a výsledný stav s očekáváním níže.
 
 **Očekávaný výsledek:**
 
-Výstup obsahuje upozornění / úkoly v následujícím pořadí:
+Výstup obsahuje úkoly / upozornění v následujícím pořadí:
 
-1. `Úkol s tímto číslem neexistuje.`
-2. `Úkol s tímto číslem neexistuje.`
+1. `1. Nakoupit potraviny - Koupit pečivo, mléko a zeleninu.`
+2. `2. Uklidit - Utřít prach, vyluxovat a vytřít.`
 3. `Úkol s tímto číslem neexistuje.`
-4. `1. Nakoupit potraviny - Koupit pečivo, mléko a zeleninu.`
-5. `2. Uklidit - Utřít prach, vyluxovat a vytřít.`
+4. `Úkol s tímto číslem neexistuje.`
+5. `Úkol s tímto číslem neexistuje.`
+6. `Úkol 'Uklidit' byl odstraněn.`
+7. `1. Nakoupit potraviny - Koupit pečivo, mléko a zeleninu.`
 
-Konečným stavem před ukončením programu jsou záznamy `1. Nakoupit potraviny - Koupit pečivo, mléko a zeleninu.`; `2. Uklidit - Utřít prach, vyluxovat a vytřít.` v seznamu úkolů.
+Po každém zadání neplatného čísla se zobrazí upozornění a opětovná výzva `Zadejte číslo úkolu, který chcete odstranit:`.
+Program se během opravy vstupu nevrací do hlavního menu a žádný úkol není odstraněn.
+Po zadání platného čísla 2 je odstraněn pouze úkol s názvem `Uklidit` a program se vrátí do hlavního menu.
+Konečným stavem před ukončením programu je záznam `1. Nakoupit potraviny - Koupit pečivo, mléko a zeleninu.` v seznamu úkolů.
 Po závěrečné volbě 4 se vypíše `Konec programu.` a program je ukončen.
 
 **Skutečný výsledek:**
@@ -780,7 +784,7 @@ Pass
 
 **Poznámky:**
 
-Brání nechtěnému použití záporných indexů Pythonu. Po chybě se opakuje volba 3 z menu.
+Test ověřuje ochranu před použitím záporných indexů Pythonu a hodnot mimo povolený rozsah. Po každém chybném vstupu musí být umožněno opětovné zadání čísla úkolu bez návratu do hlavního menu.
 
 ### TC17: Text, desetinné číslo a prázdný vstup při odstraňování
 
@@ -790,7 +794,7 @@ Negativní
 
 **Popis:**
 
-Ověřit bezpečné zpracování desetinných čísel, prázdných vstupů včetně mezer a nečíselných vstupů při odstraňování úkolů.
+Ověřit bezpečné zpracování nečíselného vstupu, desetinného čísla, prázdného vstupu a vstupu obsahujícího pouze mezery při odstraňování úkolu. Ověřit opakování výzvy k zadání čísla úkolu a následné odstranění správně zvoleného úkolu.
 
 **Vstupní podmínky:**
 
@@ -805,27 +809,30 @@ Ověřit bezpečné zpracování desetinných čísel, prázdných vstupů včet
 2. Ověřte obsah hlavního menu s volbami 1. Přidat nový úkol, 2. Zobrazit všechny úkoly, 3. Odstranit úkol a 4. Konec programu.
 3. Zadejte `"3"` a potvrďte **Enterem**.
 4. Zadejte `"abc"` a potvrďte **Enterem**.
-5. Zadejte `"3"` a potvrďte **Enterem**.
-6. Zadejte `"1.5"` a potvrďte **Enterem**.
-7. Zadejte `"3"` a potvrďte **Enterem**.
-8. Nezadávejte žádný text a stiskněte pouze **Enter** (`""`).
-9. Zadejte `"3"` a potvrďte **Enterem**.
-10. Zadejte **3 mezery** a potvrďte **Enterem** (`"   "`).
-11. Zadejte `"2"` a potvrďte **Enterem**.
-12. Zadejte `"4"` a potvrďte **Enterem**.
-13. Porovnejte výstupy a výsledný stav s očekáváním níže.
+5. Zadejte `"1.5"` a potvrďte **Enterem**.
+6. Nezadávejte žádný text a stiskněte pouze **Enter** (`""`).
+7. Zadejte **3 mezery** a potvrďte **Enterem** (`"   "`).
+8. Zadejte `"1"` a potvrďte **Enterem**.
+9. Zadejte `"2"` a potvrďte **Enterem**.
+10. Zadejte `"4"` a potvrďte **Enterem**.
+11. Porovnejte výstupy a výsledný stav s očekáváním níže.
 
 **Očekávaný výsledek:**
 
 Výstup obsahuje upozornění / úkoly v následujícím pořadí:
 
-1. `Neplatný vstup. Zadejte celé číslo úkolu.`
+1. `1. Nakoupit potraviny - Koupit pečivo, mléko a zeleninu.`
 2. `Neplatný vstup. Zadejte celé číslo úkolu.`
 3. `Neplatný vstup. Zadejte celé číslo úkolu.`
 4. `Neplatný vstup. Zadejte celé číslo úkolu.`
-5. `1. Nakoupit potraviny - Koupit pečivo, mléko a zeleninu.`
+5. `Neplatný vstup. Zadejte celé číslo úkolu.`
+6. `Úkol 'Nakoupit potraviny' byl odstraněn.`
+7. `Seznam úkolů je prázdný.`
 
-Konečným stavem před ukončením programu je záznam `1. Nakoupit potraviny - Koupit pečivo, mléko a zeleninu.`
+Po každém neplatném vstupu se zobrazí upozornění a opětovná výzva `Zadejte číslo úkolu, který chcete odstranit:`.
+Program se během opravy vstupu nevrací do hlavního menu a žádný úkol není odstraněn.
+Po zadání platného čísla 1 je odstraněn úkol s názvem `Nakoupit potraviny` a program se vrátí do hlavního menu.
+Konečným stavem před ukončením programu je prázdný seznam úkolů.
 Po závěrečné volbě 4 se vypíše `Konec programu.` a program je ukončen.
 
 **Skutečný výsledek:**
@@ -838,4 +845,4 @@ Pass
 
 **Poznámky:**
 
-Každý pokus končí upozorněním na neplatný vstup a návratem do menu, žádný úkol se nesmaže.
+Neplatné vstupy nesmí způsobit pád programu ani nechtěné odstranění úkolu. Po každém chybném vstupu musí být umožněno opětovné zadání čísla úkolu bez návratu do hlavního menu.
